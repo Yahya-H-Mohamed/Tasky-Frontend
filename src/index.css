@@ -4,3 +4,35 @@ body {
   background-color: #f0fdfa;
   color: #1f2937;
 }
+
+#root {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+main {
+  flex: 1;
+}
+
+.tasky-button {
+  background-color: #0f766e;
+  border: 1px solid #0f766e;
+  color: #ffffff;
+}
+
+.tasky-button:hover {
+  background-color: #115e59;
+  border-color: #115e59;
+  color: #ffffff;
+}
+
+.tasky-outline-button {
+  border: 1px solid #0f766e;
+  color: #0f766e;
+}
+
+.tasky-outline-button:hover {
+  background-color: #0f766e;
+  color: #ffffff;
+}

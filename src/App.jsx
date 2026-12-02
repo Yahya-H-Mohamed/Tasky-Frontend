@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import {
   BrowserRouter,
   Routes,
@@ -6,6 +6,7 @@ import {
   Navigate,
 } from 'react-router-dom';
 
+import api from './api/axios';
 import NavBar from './components/NavBar';
 import Footer from './components/Footer';
 import Home from './pages/Home';
@@ -25,18 +26,76 @@ function App() {
     return null;
   });
 
+  const [message, setMessage] = useState('');
+
   const handleLogin = (data) => {
     localStorage.setItem('token', data.token);
     localStorage.setItem('username', data.username);
 
     setUser({ username: data.username });
+    setMessage('');
   };
+
+  const clearUser = () => {
+    localStorage.removeItem('token');
+    localStorage.removeItem('username');
+    setUser(null);
+  };
+
+  const handleLogout = async () => {
+    try {
+      await api.post('logout/');
+      setMessage('You have successfully logged out.');
+    } catch {
+      setMessage('Signed out locally. Server logout could not be confirmed.');
+    } finally {
+      clearUser();
+    }
+  };
+
+  useEffect(() => {
+    const interceptor = api.interceptors.response.use(
+      (response) => response,
+      (error) => {
+        if (
+          error.response?.status === 401 &&
+          localStorage.getItem('token')
+        ) {
+          clearUser();
+          setMessage('Your session is invalid. Please log in again.');
+        }
+
+        return Promise.reject(error);
+      }
+    );
+
+    return () => {
+      api.interceptors.response.eject(interceptor);
+    };
+  }, []);
 
   return (
     <BrowserRouter>
-      <NavBar user={user} />
+      <NavBar user={user} onLogout={handleLogout} />
 
       <main>
+        {message && (
+          <div className="container mt-3">
+            <div
+              className="alert alert-info alert-dismissible"
+              role="status"
+            >
+              {message}
+              <button
+                type="button"
+                className="btn-close"
+                aria-label="Close message"
+                onClick={() => setMessage('')}
+              ></button>
+            </div>
+          </div>
+        )}
+
         <Routes>
           <Route
             path="/"
@@ -60,7 +119,7 @@ function App() {
               user ? (
                 <Navigate to="/dashboard" />
               ) : (
-                <Register />
+                <Register onLogin={handleLogin} />
               )
             }
           />
@@ -75,6 +134,8 @@ function App() {
               )
             }
           />
+
+          <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
       </main>
 

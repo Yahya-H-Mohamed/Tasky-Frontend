@@ -1,7 +1,20 @@
+import { useState } from 'react';
 import { Link, NavLink } from 'react-router-dom';
 import '../styles/NavBar.css';
 
-function NavBar({ user }) {
+function NavBar({ user, onLogout }) {
+  const [loggingOut, setLoggingOut] = useState(false);
+
+  const handleLogout = async () => {
+    setLoggingOut(true);
+
+    try {
+      await onLogout();
+    } finally {
+      setLoggingOut(false);
+    }
+  };
+
   return (
     <nav className="navbar navbar-expand-md navbar-dark tasky-navbar">
       <div className="container">
@@ -32,6 +45,15 @@ function NavBar({ user }) {
                 <span className="navbar-text tasky-username">
                   {user.username}
                 </span>
+
+                <button
+                  type="button"
+                  className="nav-link logout-button"
+                  onClick={handleLogout}
+                  disabled={loggingOut}
+                >
+                  {loggingOut ? 'Logging out...' : 'Logout'}
+                </button>
               </>
             ) : (
               <>

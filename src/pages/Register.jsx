@@ -3,7 +3,7 @@ import { Link, useNavigate } from 'react-router-dom';
 import api from '../api/axios';
 import '../styles/Auth.css';
 
-function Register() {
+function Register({ onLogin }) {
   const [username, setUsername] = useState('');
   const [password, setPassword] = useState('');
   const [passwordConfirm, setPasswordConfirm] = useState('');
@@ -32,11 +32,26 @@ function Register() {
         password_confirm: passwordConfirm,
       });
 
-      navigate('/login', {
-        state: {
-          message: 'Registration successful. Please log in.',
-        },
-      });
+      try {
+        const response = await api.post('login/', {
+          username,
+          password,
+        });
+
+        onLogin(response.data);
+
+        navigate('/dashboard', {
+          state: {
+            message: 'Registration successful. Welcome to Tasky!',
+          },
+        });
+      } catch {
+        navigate('/login', {
+          state: {
+            message: 'Registration successful. Please log in.',
+          },
+        });
+      }
     } catch (error) {
       setErrors(
         error.response?.data || {

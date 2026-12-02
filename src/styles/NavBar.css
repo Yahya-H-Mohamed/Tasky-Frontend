@@ -22,8 +22,19 @@
   padding-left: 15px;
 }
 
+.tasky-navbar .logout-button {
+  background: none;
+  border: none;
+  margin-left: 15px;
+  text-align: left;
+}
+
 @media (max-width: 767px) {
   .tasky-navbar .tasky-username {
     padding-left: 0;
+  }
+
+  .tasky-navbar .logout-button {
+    margin-left: 0;
   }
 }

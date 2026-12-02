@@ -1,11 +1,11 @@
 import { Link, NavLink } from 'react-router-dom';
 import '../styles/NavBar.css';
 
-function NavBar() {
+function NavBar({ user }) {
   return (
     <nav className="navbar navbar-expand-md navbar-dark tasky-navbar">
       <div className="container">
-        <Link className="navbar-brand" to="/">
+        <Link className="navbar-brand" to={user ? '/dashboard' : '/'}>
           Tasky
         </Link>
 
@@ -23,15 +23,31 @@ function NavBar() {
 
         <div className="collapse navbar-collapse" id="taskyNavigation">
           <div className="navbar-nav ms-auto">
-            <NavLink className="nav-link" to="/">
-              Home
-            </NavLink>
-            <NavLink className="nav-link" to="/login">
-              Login
-            </NavLink>
-            <NavLink className="nav-link" to="/register">
-              Register
-            </NavLink>
+            {user ? (
+              <>
+                <NavLink className="nav-link" to="/dashboard">
+                  Dashboard
+                </NavLink>
+
+                <span className="navbar-text tasky-username">
+                  {user.username}
+                </span>
+              </>
+            ) : (
+              <>
+                <NavLink className="nav-link" to="/">
+                  Home
+                </NavLink>
+
+                <NavLink className="nav-link" to="/login">
+                  Login
+                </NavLink>
+
+                <NavLink className="nav-link" to="/register">
+                  Register
+                </NavLink>
+              </>
+            )}
           </div>
         </div>
       </div>

@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import api from '../api/axios';
 import TaskCard from '../components/TaskCard';
+import TaskFilters from '../components/TaskFilters';
 import '../styles/Dashboard.css';
 
 function Dashboard({ user }) {
@@ -10,6 +11,13 @@ function Dashboard({ user }) {
   const [error, setError] = useState('');
   const [deletingId, setDeletingId] = useState(null);
   const [deleteError, setDeleteError] = useState('');
+
+  const [filters, setFilters] = useState({
+    search: '',
+    status: '',
+    priority: '',
+    category: '',
+  });
 
   const location = useLocation();
 
@@ -80,6 +88,28 @@ function Dashboard({ user }) {
     (task) => task.status === 'completed'
   ).length;
 
+  const filteredTasks = tasks.filter((task) => {
+    const matchesSearch = task.title
+      .toLowerCase()
+      .includes(filters.search.trim().toLowerCase());
+
+    const matchesStatus =
+      !filters.status || task.status === filters.status;
+
+    const matchesPriority =
+      !filters.priority || task.priority === filters.priority;
+
+    const matchesCategory =
+      !filters.category || task.category === filters.category;
+
+    return (
+      matchesSearch &&
+      matchesStatus &&
+      matchesPriority &&
+      matchesCategory
+    );
+  });
+
   return (
     <section className="container dashboard-page">
       {message && (
@@ -131,6 +161,11 @@ function Dashboard({ user }) {
         </div>
       ) : (
         <>
+          <TaskFilters
+            filters={filters}
+            setFilters={setFilters}
+          />
+
           <div className="row g-3 mb-4">
             <div className="col-12 col-sm-4">
               <div className="status-card">
@@ -154,14 +189,23 @@ function Dashboard({ user }) {
             </div>
           </div>
 
+          <p className="task-results" role="status">
+            Showing {filteredTasks.length} of {tasks.length} tasks
+          </p>
+
           {tasks.length === 0 ? (
             <div className="empty-tasks">
               <h2>No tasks yet</h2>
               <p>You haven't created any tasks.</p>
             </div>
+          ) : filteredTasks.length === 0 ? (
+            <div className="empty-tasks">
+              <h2>No matching tasks</h2>
+              <p>Try changing or clearing your filters.</p>
+            </div>
           ) : (
             <div className="row g-3">
-              {tasks.map((task) => (
+              {filteredTasks.map((task) => (
                 <div className="col-12 col-md-6" key={task.id}>
                   <TaskCard
                     task={task}

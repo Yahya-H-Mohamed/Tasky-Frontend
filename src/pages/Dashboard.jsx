@@ -8,8 +8,14 @@ function Dashboard({ user }) {
   const [tasks, setTasks] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
+  const [deletingId, setDeletingId] = useState(null);
+  const [deleteError, setDeleteError] = useState('');
 
   const location = useLocation();
+
+  const [message, setMessage] = useState(
+    location.state?.message || ''
+  );
 
   useEffect(() => {
     const fetchTasks = async () => {
@@ -26,6 +32,42 @@ function Dashboard({ user }) {
     fetchTasks();
   }, []);
 
+  const handleDelete = async (task) => {
+    if (deletingId !== null) {
+      return;
+    }
+
+    const confirmed = window.confirm(
+      `Are you sure you want to delete "${task.title}"?`
+    );
+
+    if (!confirmed) {
+      return;
+    }
+
+    setDeletingId(task.id);
+    setDeleteError('');
+    setMessage('');
+
+    try {
+      await api.delete(`tasks/${task.id}/`);
+
+      setTasks((previousTasks) =>
+        previousTasks.filter(
+          (existingTask) => existingTask.id !== task.id
+        )
+      );
+
+      setMessage('Task deleted successfully.');
+    } catch {
+      setDeleteError(
+        'Unable to delete task. Please try again.'
+      );
+    } finally {
+      setDeletingId(null);
+    }
+  };
+
   const todoCount = tasks.filter(
     (task) => task.status === 'todo'
   ).length;
@@ -40,9 +82,33 @@ function Dashboard({ user }) {
 
   return (
     <section className="container dashboard-page">
-      {location.state?.message && (
-        <div className="alert alert-success" role="status">
-          {location.state.message}
+      {message && (
+        <div
+          className="alert alert-success alert-dismissible"
+          role="status"
+        >
+          {message}
+          <button
+            type="button"
+            className="btn-close"
+            aria-label="Close message"
+            onClick={() => setMessage('')}
+          ></button>
+        </div>
+      )}
+
+      {deleteError && (
+        <div
+          className="alert alert-danger alert-dismissible"
+          role="alert"
+        >
+          {deleteError}
+          <button
+            type="button"
+            className="btn-close"
+            aria-label="Close error message"
+            onClick={() => setDeleteError('')}
+          ></button>
         </div>
       )}
 
@@ -97,7 +163,11 @@ function Dashboard({ user }) {
             <div className="row g-3">
               {tasks.map((task) => (
                 <div className="col-12 col-md-6" key={task.id}>
-                  <TaskCard task={task} />
+                  <TaskCard
+                    task={task}
+                    onDelete={handleDelete}
+                    deleting={deletingId === task.id}
+                  />
                 </div>
               ))}
             </div>

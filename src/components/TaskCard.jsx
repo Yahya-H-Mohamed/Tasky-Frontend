@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom';
 import '../styles/TaskCard.css';
 
-function TaskCard({ task }) {
+function TaskCard({ task, onDelete, deleting }) {
   const statusLabels = {
     todo: 'To Do',
     in_progress: 'In Progress',
@@ -52,6 +52,16 @@ function TaskCard({ task }) {
         >
           Edit
         </Link>
+
+        <button
+          type="button"
+          className="btn btn-outline-danger"
+          aria-label={`Delete ${task.title}`}
+          onClick={() => onDelete(task)}
+          disabled={deleting}
+        >
+          {deleting ? 'Deleting...' : 'Delete'}
+        </button>
       </div>
     </article>
   );

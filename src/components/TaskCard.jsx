@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom';
 import '../styles/TaskCard.css';
 
 function TaskCard({ task }) {
@@ -41,6 +42,16 @@ function TaskCard({ task }) {
         <p>
           <strong>Due date:</strong> {task.due_date}
         </p>
+      </div>
+
+      <div className="task-actions">
+        <Link
+          to={`/tasks/${task.id}/edit`}
+          className="btn tasky-outline-button"
+          aria-label={`Edit ${task.title}`}
+        >
+          Edit
+        </Link>
       </div>
     </article>
   );

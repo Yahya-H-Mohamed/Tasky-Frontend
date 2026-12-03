@@ -1,0 +1,63 @@
+.task-card {
+  background-color: #ffffff;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  padding: 20px;
+  height: 100%;
+  overflow-wrap: anywhere;
+}
+
+.task-card-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 15px;
+}
+
+.task-card h2 {
+  font-size: 1.25rem;
+  font-weight: bold;
+  margin: 0;
+}
+
+.task-description {
+  white-space: pre-wrap;
+  margin-bottom: 20px;
+}
+
+.task-information p {
+  margin-bottom: 8px;
+}
+
+.task-category,
+.priority-low,
+.priority-medium,
+.priority-high {
+  text-transform: capitalize;
+}
+
+.priority-low {
+  color: #15803d;
+  font-weight: 500;
+}
+
+.priority-medium {
+  color: #92400e;
+  font-weight: 500;
+}
+
+.priority-high {
+  color: #b91c1c;
+  font-weight: 500;
+}
+
+.overdue-label {
+  background-color: #fee2e2;
+  color: #b91c1c;
+  padding: 4px 10px;
+  border-radius: 4px;
+  font-size: 0.85rem;
+  font-weight: bold;
+}

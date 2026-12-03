@@ -1,0 +1,63 @@
+.dashboard-page {
+  padding-top: 30px;
+  padding-bottom: 40px;
+}
+
+.dashboard-heading {
+  margin-bottom: 25px;
+}
+
+.dashboard-heading h1 {
+  font-size: 2rem;
+  font-weight: bold;
+}
+
+.dashboard-heading p {
+  margin-bottom: 0;
+}
+
+.status-card {
+  background-color: #ffffff;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  padding: 20px;
+  text-align: center;
+}
+
+.status-card h2 {
+  font-size: 1rem;
+  font-weight: 500;
+}
+
+.status-card p {
+  font-size: 1.8rem;
+  font-weight: bold;
+  color: #0f766e;
+  margin-bottom: 0;
+}
+
+.empty-tasks {
+  background-color: #ffffff;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  padding: 40px 20px;
+  text-align: center;
+}
+
+.empty-tasks h2 {
+  font-size: 1.25rem;
+}
+
+.empty-tasks p {
+  margin-bottom: 0;
+}
+
+@media (max-width: 576px) {
+  .dashboard-heading h1 {
+    font-size: 1.75rem;
+  }
+
+  .status-card {
+    padding: 15px;
+  }
+}

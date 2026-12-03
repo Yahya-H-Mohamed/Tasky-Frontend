@@ -13,6 +13,7 @@ import Home from './pages/Home';
 import Register from './pages/Register';
 import Login from './pages/Login';
 import Dashboard from './pages/Dashboard';
+import CreateTask from './pages/CreateTask';
 
 function App() {
   const [user, setUser] = useState(() => {
@@ -132,6 +133,13 @@ function App() {
               ) : (
                 <Navigate to="/login" />
               )
+            }
+          />
+
+          <Route
+            path="/tasks/create"
+            element={
+              user ? <CreateTask /> : <Navigate to="/login" />
             }
           />
 

@@ -4,6 +4,11 @@
 }
 
 .dashboard-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 15px;
   margin-bottom: 25px;
 }
 
@@ -55,6 +60,10 @@
 @media (max-width: 576px) {
   .dashboard-heading h1 {
     font-size: 1.75rem;
+  }
+
+  .dashboard-heading .btn {
+    width: 100%;
   }
 
   .status-card {

@@ -1,0 +1,38 @@
+.task-form-page {
+  max-width: 800px;
+  padding-top: 30px;
+  padding-bottom: 40px;
+}
+
+.task-form-page h1 {
+  font-size: 2rem;
+  font-weight: bold;
+  margin-bottom: 25px;
+}
+
+.task-form {
+  background-color: #ffffff;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  padding: 30px;
+}
+
+.task-form .form-label {
+  font-weight: 500;
+}
+
+.task-form .form-control:focus,
+.task-form .form-select:focus {
+  border-color: #0f766e;
+  box-shadow: 0 0 0 0.2rem rgba(15, 118, 110, 0.15);
+}
+
+@media (max-width: 576px) {
+  .task-form {
+    padding: 20px;
+  }
+
+  .task-form-page h1 {
+    font-size: 1.75rem;
+  }
+}

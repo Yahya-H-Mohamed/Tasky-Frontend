@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { useLocation } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import api from '../api/axios';
 import TaskCard from '../components/TaskCard';
 import '../styles/Dashboard.css';
@@ -47,8 +47,14 @@ function Dashboard({ user }) {
       )}
 
       <div className="dashboard-heading">
-        <h1>My Tasks</h1>
-        <p>Welcome, {user.username}!</p>
+        <div>
+          <h1>My Tasks</h1>
+          <p>Welcome, {user.username}!</p>
+        </div>
+
+        <Link to="/tasks/create" className="btn tasky-button">
+          + Add Task
+        </Link>
       </div>
 
       {loading ? (

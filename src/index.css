@@ -16,23 +16,42 @@ main {
 }
 
 .tasky-button {
-  background-color: #0f766e;
-  border: 1px solid #0f766e;
-  color: #ffffff;
-}
-
-.tasky-button:hover {
-  background-color: #115e59;
-  border-color: #115e59;
-  color: #ffffff;
+  --bs-btn-color: #ffffff;
+  --bs-btn-bg: #0f766e;
+  --bs-btn-border-color: #0f766e;
+  --bs-btn-hover-color: #ffffff;
+  --bs-btn-hover-bg: #115e59;
+  --bs-btn-hover-border-color: #115e59;
+  --bs-btn-focus-shadow-rgb: 15, 118, 110;
+  --bs-btn-active-color: #ffffff;
+  --bs-btn-active-bg: #115e59;
+  --bs-btn-active-border-color: #115e59;
+  --bs-btn-disabled-color: #ffffff;
+  --bs-btn-disabled-bg: #0f766e;
+  --bs-btn-disabled-border-color: #0f766e;
 }
 
 .tasky-outline-button {
-  border: 1px solid #0f766e;
-  color: #0f766e;
+  --bs-btn-color: #0f766e;
+  --bs-btn-border-color: #0f766e;
+  --bs-btn-hover-color: #ffffff;
+  --bs-btn-hover-bg: #0f766e;
+  --bs-btn-hover-border-color: #0f766e;
+  --bs-btn-focus-shadow-rgb: 15, 118, 110;
+  --bs-btn-active-color: #ffffff;
+  --bs-btn-active-bg: #115e59;
+  --bs-btn-active-border-color: #115e59;
+  --bs-btn-disabled-color: #0f766e;
+  --bs-btn-disabled-border-color: #0f766e;
 }
 
-.tasky-outline-button:hover {
-  background-color: #0f766e;
-  color: #ffffff;
+a:focus-visible,
+button:focus-visible {
+  outline: 3px solid #1f2937;
+  outline-offset: 3px;
+}
+
+.tasky-navbar a:focus-visible,
+.tasky-navbar button:focus-visible {
+  outline-color: #ffffff;
 }
